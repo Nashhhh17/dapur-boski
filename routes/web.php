@@ -260,3 +260,14 @@ Route::put('/admin/orders/{id}/update-full', [OrderController::class, 'updateFul
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::post('/order-now', [LandingController::class, 'storePublicOrder'])->name('public.order.store');
 });
+
+Route::get('/tentang-kami', function () {
+    return view('pengguna.tentang-kami'); // Sesuaikan dengan lokasi file blade tentang kamu
+})->name('tentang');
+
+Route::get('/menu', [LandingController::class, 'menu'])->name('menu');
+
+Route::get('/contact', function () {
+    return view('pengguna.contact');
+})->name('contact');
+

@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        body { font-family: 'Poppins', sans-serif; background-color: #FDFBF7; }
+        body { font-family: 'Poppins', sans-serif; background-color: #000000ff; }
         .bg-primary { background-color: #E88B45; }
         .text-primary { color: #E88B45; }
         .bg-darkbrown { background-color: #4A3B32; }
@@ -23,17 +23,17 @@
 
     <nav class="fixed top-0 w-full z-50 transition-all duration-300 bg-primary shadow-md" id="navbar">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="{{ url('/') }}" class="text-2xl font-extrabold text-white tracking-wider uppercase flex items-center gap-2">
+            <a href="{{ url('/') }}" class="text-2xl font-extrabold text-black tracking-wider uppercase flex items-center gap-2">
                 <img src="{{ asset('assets/images/favicon.png') }}" class="h-8 w-auto bg-white rounded-full p-1" alt="DB">
                 DAPUR BOSKI
             </a>
             
-            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-white uppercase tracking-wide">
-                <a href="#home" class="hover:text-yellow-200 transition">Beranda</a>
-                <a href="#about" class="hover:text-yellow-200 transition">Tentang Kami</a>
-                <a href="#menu" class="hover:text-yellow-200 transition">Menu</a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-black uppercase tracking-wide">
+                <a href="" class="hover:text-yellow-200 transition">Beranda</a>
+                <a href="{{ route('tentang') }}" class="hover:text-yellow-200 transition">Tentang Kami</a>
+                <a href="{{ route('menu') }}" class="hover:text-yellow-200 transition">Menu</a>
                 <a href="#testimoni" class="hover:text-yellow-200 transition">Testimoni</a>
-                <a href="#contact" class="hover:text-yellow-200 transition">Contact</a>
+                <a href="{{ route('contact') }}" class="hover:text-yellow-200 transition">Contact</a>
             </div>
 
             <a href="{{ route('login') }}" class="md:hidden text-white font-bold border border-white px-3 py-1 rounded">

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Menu;
+use App\Models\Category;
 use App\Models\Testimonial;
 use App\Models\Order;
 use Illuminate\Support\Facades\DB;
@@ -51,5 +52,22 @@ return view('pengguna.home', compact('menus', 'testimonials'));
         $message = "Halo Admin Dapur Boski, saya sudah pesan di web.%0a%0aKode: *$order->order_code*%0aNama: $request->customer_name%0aMenu: $request->menu_name%0aJumlah: $request->qty%0aTanggal: $request->event_date%0a%0aMohon diproses ya!";
         
         return redirect("https://wa.me/6281234567890?text=$message");
+    }
+
+    public function menu()
+    {
+        // Ambil semua nama kategori dari tabel Category
+        $categories = Category::pluck('name')->toArray();
+
+        // Menu yang dikelompokkan per kategori
+        $menus_by_category = [];
+        foreach ($categories as $cat) {
+            $menus_by_category[$cat] = Menu::where('category', $cat)
+                ->where('status', 'Published')
+                ->orderBy('created_at', 'desc')
+                ->get();
+        }
+
+        return view('pengguna.menu', compact('menus_by_category', 'categories'));
     }
 }
